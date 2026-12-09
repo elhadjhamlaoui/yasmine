@@ -11,8 +11,9 @@
 | Éléments sur sous-projets **fermés** d'un lien | Non chargés, donc géométrie indisponible | Comptés et signalés ; jamais marqués « Résolu » à tort |
 | Liens **imbriqués** (lien dans un lien) | Le document du lien parent ne donne pas leur position fiable | Ignorés (seuls les liens de 1er niveau). Liez-les directement dans l'assemblage |
 | « Murs porteurs » | Pas de catégorie dédiée (paramètre `Structural`) | Les presets utilisent la catégorie Murs entière, côté maquette STR |
-| Créer une maquette « vide » géoréférencée | Pas d'API de copie du géoréférencement complet vers un projet neuf (`AcquireCoordinates` ne reprend ni le point de base projet ni les niveaux) | Ouverture détachée de la référence puis nettoyage (approche a) |
+| Créer une maquette « vide » géoréférencée | Pas d'API de copie du géoréférencement complet vers un projet neuf (`AcquireCoordinates` ne reprend ni le point de base projet ni les niveaux) | Copie du fichier de la maquette active (dernier état enregistré), ouverture détachée en arrière-plan puis nettoyage. Modèles cloud non pris en charge |
 | Modèles cloud (ACC / BIM 360) | `PathName` n'est pas un dossier local | Fichiers JSON rangés dans `Documents\Clash\<titre>` |
 | Changement de vue active depuis la fenêtre non modale | Interdit hors contexte API | Passage par `ExternalEvent` (pyRevit `__persistentengine__`) |
 | Point de clash en coordonnées partagées | Non affiché | X/Y/Z en mètres dans le repère interne de la maquette active |
 | Jeux / tolérances de « clearance » (soft clash) | Pas de décalage de solide natif simple | Non fait : clash dur seulement (tolérance = pénétration minimale) |
+| Liens gardés dans la copie vide | Les chemins relatifs des liens dépendent du dossier | Si la copie est enregistrée dans un autre dossier, recharger les liens « introuvables » via Gérer les liens |
